@@ -1,20 +1,20 @@
 <?php
     if (!defined('ABSPATH')) exit; // Exit if accessed directly      
 ?>
-<div class="pt-6 ml-6" id="imageSettingsGeneral">
+        <div class="pt-6 ml-6" id="imageSettingsGeneral">
                 <div class="flex items-start justify-between">
                     <div>
-                    <h2 class="text-2xl font-semibold font-inter">Default resize settings</h2>
-                    <p class="text-sm text-tuning-text font-inter">Select your resize settings for all post types</p>
+                    <h2 class="text-2xl font-semibold font-inter"><?php _e('Default resize settings', 'resize-control'); ?></h2>
+                    <p class="text-sm text-tuning-text font-inter"><?php _e('Select your resize settings for all post types', 'resize-control'); ?></p>
                     </div>
-                    <a id="saveSettings" href="#" class="mr-6 reco-button">Save</a>
+                    <a id="saveSettings" href="#" class="mr-6 reco-button"><?php _e('Save', 'resize-control'); ?></a>
                 </div>
                 <div class="rounded-md border-[1px] border-tuning-stroke max-w-[600px] mt-6">
                     <div class="py-3 px-5 border-b-[1px] border-tuning-stroke">
-                        <p class="text-base font-medium">Resize</p>
+                        <p class="text-base font-medium"><?php _e('Resize', 'resize-control'); ?></p>
                     </div>
                         <div class="p-5">
-                        <label for="width" class="block text-base font-medium">Image dimensions</label>
+                        <label for="width" class="block text-base font-medium"><?php _e('Image dimensions', 'resize-control'); ?></label>
                         <div class="flex w-full gap-5">
                             <div class="w-1/2">
                                 <div class="flex mt-2 rounded-md shadow-sm">
@@ -59,7 +59,7 @@
                                 $resize = '';
                             }
                             ?>
-                            <p class="mb-2 text-base font-medium">Resize dimensions</p>
+                            <p class="mb-2 text-base font-medium"><?php _e('Resize dimensions', 'resize-control'); ?></p>
                             <label class="switch">
                                 <input name="resizeDimensions" class="resizeDimensions" type="checkbox" <?php echo esc_attr($resize) ?>>
                                 <span class="slider round"></span>
@@ -73,7 +73,7 @@
                             </a>
                             <section class="cursor-not-allowed pointer-events-none opacity-40">
                                 <div class="mt-5">
-                                    <label for="method" class="block text-base font-medium">Resize method</label>
+                                    <label for="method" class="block text-base font-medium"><?php _e('Resize method', 'resize-control'); ?></label>
                                     <select id="method" name="method" class="block w-full !max-w-full py-2 pl-3 pr-10 mt-1 text-base border-gray-300 rounded-md focus:outline-none focus:ring-tuning-blue sm:text-sm">
                                         <option>Scale</option>
                                     </select>
@@ -88,7 +88,7 @@
                             </a>
                             <section class="cursor-not-allowed pointer-events-none opacity-40">
                             <div class="mt-5">
-                                <label for="bgcolor" class="block text-base font-medium">Background color</label>
+                                <label for="bgcolor" class="block text-base font-medium"><?php _e('Background color', 'resize-control'); ?></label>
                                 <div class="flex gap-5 mt-1">
                                     <input type="text" name="bgcolor" id="bgcolor" class="block w-full py-2 pl-3 border-gray-300 rounded-md shadow-sm focus:ring-tuning-blue focus:border-tuning-blue sm:text-sm" placeholder="#4272F9">
                                     <div class="flex-shrink-0 w-10 h-10 rounded bg-tuning-blue"></div>
@@ -100,7 +100,7 @@
                 </div>
                 <div class="rounded-md border-[1px] border-tuning-stroke max-w-[600px] mt-6">
                     <div class="py-3 px-5 border-b-[1px] border-tuning-stroke">
-                        <p class="text-base font-medium">Convert/compress</p>
+                        <p class="text-base font-medium"><?php _e('Convert/compress', 'resize-control'); ?></p>
                     </div>
                     <div class="p-5 -mt-5">
                         <div class="relative">
@@ -110,7 +110,7 @@
                             </a>
                             <section class="cursor-not-allowed pointer-events-none opacity-40">
                                 <div class="mt-5">
-                                    <label for="method" class="block text-base font-medium">Convert all to file format</label>
+                                    <label for="method" class="block text-base font-medium"><?php _e('Convert all to file format', 'resize-control'); ?></label>
                                     <select id="method" name="method" class="block w-full !max-w-full py-2 pl-3 pr-10 mt-1 text-base border-gray-300 rounded-md focus:outline-none focus:ring-tuning-blue sm:text-sm">
                                         <option>JPG</option>
                                     </select>
@@ -126,14 +126,14 @@
                                 $convert = '';
                             }
                             ?>
-                            <p class="mb-2 text-base font-medium">Convert PNG to JPG</p>
+                            <p class="mb-2 text-base font-medium"><?php _e('Convert PNG to JPG', 'resize-control'); ?></p>
                             <label class="switch">
                                 <input name="convertPngToJpg" type="checkbox" <?php echo esc_attr($convert) ?>>
                                 <span class="slider round"></span>
                             </label>
                         </div>
                         <div class="pb-5 mt-5">
-                            <p class="mb-2 text-base font-medium">Compression level
+                            <p class="mb-2 text-base font-medium"><?php _e('Compression level', 'resize-control'); ?>
                                 <span tooltip="The higher the number, the smaller the file" class="inline-block cursor-help ml-1 w-6 h-6 leading-[1.4rem] text-center align-middle border border-gray-300 border-solid rounded-full">
                                     i
                                 </span>
@@ -150,5 +150,5 @@
                         </div>
                     </div>
                 </div>
-                <a id="saveSettings" href="#" class="my-6 mr-6 reco-button">Save</a>
+                <a id="saveSettings" href="#" class="my-6 mr-6 reco-button"><?php _e('Save', 'resize-control'); ?></a>
         </div>

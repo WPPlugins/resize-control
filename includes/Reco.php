@@ -49,9 +49,8 @@ class Reco
         $this->loader->addAction('rest_api_init', $RecoApi, 'addRoutes');
 
         $RecoReplaceScripts = new RecoReplaceScripts();
-       // $this->loader->addAction('wp_default_scripts', $RecoReplaceScripts, 'modifyDefaultScripts', 11);
-        $this->loader->addAction('admin_enqueue_scripts', $RecoReplaceScripts, 'modifyDefaultScripts', 999);
-        $this->loader->addAction('wp_enqueue_scripts', $RecoReplaceScripts, 'modifyDefaultScripts', 999);
+        $this->loader->addAction('admin_enqueue_scripts', $RecoReplaceScripts, 'modifyDefaultScripts', 998);
+        $this->loader->addAction('wp_enqueue_scripts', $RecoReplaceScripts, 'modifyDefaultScripts', 998);
     }
 
     public function run()

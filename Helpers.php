@@ -1,12 +1,5 @@
 <?php
 
-if (!function_exists('RecoTextDomain')) {
-    function RecoTextDomain()
-    {
-        return 'reco';
-    }
-}
-
 if (!function_exists('RecoViewloader')) {
     function RecoViewloader($template)
     {

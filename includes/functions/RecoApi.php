@@ -52,17 +52,26 @@ class RecoApi
         return current_user_can('manage_options');
     }
 
-
     public function updateSettings(\WP_REST_Request $request)
     {
         $settings = [
             'ignoredroles' => $request->get_param('ignoredroles'),
             'enableresize' => $request->get_param('enableresize'),
-            'imageoptions' => $request->get_param('imageoptions')
+            'imageoptions' => $request->get_param('imageoptions'),
         ];
 
         $save = RecoSettings::saveSettings($settings);
         return rest_ensure_response(RecoSettings::getSettings())->set_status(201);
+    }
+
+    public function updateLicense(\WP_REST_Request $request)
+    {
+        $settings = [
+            'license' => $request->get_param('license'),
+        ];
+
+        $save = RecoSettings::saveLicense($settings);
+        return rest_ensure_response(RecoSettings::getLicense())->set_status(201);
     }
 
     public function getSettings(\WP_REST_Request $request)

@@ -1,11 +1,13 @@
 === Resize Control - Compress and resize future uploaded images ===
 Contributors: joeriebeekie, vzrowan
-Tags: resize, optimize, media, bandwidth, speed, compression, compress, scale, auto, automatic, control, quality, reduce, image, rescale, bulk resize, bulk rescale, downsize
+Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
-Tested up to: 6.3.1
-Stable tag: 1.0.0
+Tested up to: 6.5
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+Auto resize, optimize images; ensure compression for WP accounts to save time, speed, space, and bandwidth.
 
 == Description ==
 **Auto resize and compress all your future uploads. Automate all your media resolutions and sizes for you and your wp accounts to save time, site speed, SEO score, disk space and bandwidth. This is a free and easy-to-use plugin that updates frequently. Created by the team behind <a href="https://www.runningwombat.com/tools/image/" target="_blank">Running Wombat</a>.**
@@ -55,8 +57,14 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
-= 1.0 =
+= 1.0.1 [Apr 3, 2024] =
+- Added: Translations pot file, to allow community to translate.
+- Added: Compatibility for future pro version.
+- Fix: Ignore role buttons did not work correctly.
+- Fix: Minor styling tweaks.
+- Fix: Tested for WordPress 6.5
 
+= 1.0.0 [Apr 3, 2024] =
 - Initial release, no changes.
 
 == Arbitrary ==

@@ -1,4 +1,5 @@
 const API_URL = ajax_var.resturl;
+const API_URL_LICENSE = ajax_var.restlicenseurl;
 const NONCE = ajax_var.nonce;
 
 // Helper function to hide all tab content
@@ -15,8 +16,10 @@ function deactivateAllTabLinks() {
   for (let element of tabLinkElements) {
     element.className = element.className.replace(" active", "");
     const imgElement = element.querySelector("img");
-    const imgSrc = imgElement.getAttribute("src");
-    imgElement.setAttribute("src", imgSrc.replace("active", ""));
+    if (imgElement) {
+      const imgSrc = imgElement.getAttribute("src");
+      imgElement.setAttribute("src", imgSrc.replace("active", ""));
+    }
   }
 }
 
@@ -24,6 +27,7 @@ function openTab(evt, cityName, activePage = null) {
   hideAllTabContent();
   deactivateAllTabLinks();
 
+  console.log(cityName);
   document.getElementById(cityName).style.display = "block";
 
   const targetElement = activePage
@@ -32,8 +36,10 @@ function openTab(evt, cityName, activePage = null) {
   targetElement.className += " active";
 
   const imgSrc = targetElement.querySelector("img").getAttribute("src");
-  const newImgSrc = imgSrc.replace(".svg", "active.svg");
-  targetElement.querySelector("img").setAttribute("src", newImgSrc);
+  if (imgSrc) {
+    const newImgSrc = imgSrc.replace(".svg", "active.svg");
+    targetElement.querySelector("img").setAttribute("src", newImgSrc);
+  }
 }
 
 const RecoApi = {
@@ -147,7 +153,6 @@ function saveSettings() {
     "#imageSettingsGeneral input[name='resizeDimensions']"
   );
   const enableResizeDimensions = resizeDimensions.checked ? true : false;
-
 
   const imageOptions = {
     general: {
