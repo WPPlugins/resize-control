@@ -3,7 +3,7 @@ Contributors: joeriebeekie, vzrowan
 Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
 Tested up to: 6.5
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,6 +11,16 @@ Auto resize, optimize images; ensure compression for WP accounts to save time, s
 
 == Description ==
 **Auto resize and compress all your future uploads. Automate all your media resolutions and sizes for you and your wp accounts to save time, site speed, SEO score, disk space and bandwidth. This is a free and easy-to-use plugin that updates frequently. Created by the team behind <a href="https://www.runningwombat.com/tools/image/" target="_blank">Running Wombat</a>.**
+
+== Features ==
+- Automatically optimize all future uploads.
+- Set maximum image dimensions.
+- Convert PNGs to JPGs.
+- Set compression level from 0 to 10 (also for PNG).
+- Ignore roles for all set resize settings.
+- Don't leave unnecessary files on the server.
+- No change in the upload process at all.
+- Easy setup.
 
 == Pro Version Coming Soon ==
 The Pro version of Resize Control will offer advanced features such as:
@@ -29,14 +39,16 @@ Contact support <a href="https://tuningwp.com/my-account/support/" target="_blan
 1. Upload the `resize-control` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. In the dashboard sidebar, click on "Resize control" to go to the "general" screen.
-4. Here, you can choose which WP roles shouldn't be affected by the resize/optimization options (e.g., the admin role).
+4. Here, you can activate resizing globally and you can choose which WP roles shouldn't be affected by the resize/optimization options (e.g., the admin role).
 5. Now go to "Per post type" in the sidebar and click "default" to set overarching options for all post types.
 6. Enter "Image dimensions," check the option to convert png to jpg, and set the compression level.
 7. Click "Save." All future uploads should now be automatically resized and compressed.
 
+https://www.youtube.com/watch?v=p0H2mULMRhE&t=4s
+
 == Frequently Asked Questions ==
 = What file types does Resize Control support? =
-Resize Control supports all common image file types like JPEG, WEBP, PNG, and GIF.
+Resize Control supports all common image file types like JPEG, WEBP and PNG.
 
 = Does it compress the images ? =
 Absolutely, this plugin squishes the original images, and you get to pick the quality.
@@ -57,18 +69,21 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
+= 1.0.2 [Apr 14, 2024] =
+- Added: Extra install, features and FAQ documentation.
+- Added: Preview plugin support.
+- Fix: Background color placeholder change.
+- Fix: Minor styling tweaks.
+
 = 1.0.1 [Apr 3, 2024] =
 - Added: Translations pot file, to allow community to translate.
 - Added: Compatibility for future pro version.
 - Fix: Ignore role buttons did not work correctly.
 - Fix: Minor styling tweaks.
-- Fix: Tested for WordPress 6.5
+- Fix: Tested for WordPress 6.5.
 
 = 1.0.0 [Apr 3, 2024] =
 - Initial release, no changes.
-
-== Arbitrary ==
-None needed.
 
 == Sources ==
 * [Browser image compression](https://github.com/Donaldcwl/browser-image-compression) - Includes the uncompressed files for the browser compression library.
