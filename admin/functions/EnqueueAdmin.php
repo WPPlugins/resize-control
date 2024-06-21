@@ -13,6 +13,10 @@ class EnqueueAdmin
             $scriptLocation = RECO_PREMIUM_PLUGINFILE;
             $deps = ['wp-color-picker', 'jquery'];
             $postTypes = get_post_types(array('public' => true), 'objects');
+
+            //remove media from post types
+            unset($postTypes['attachment']);
+
             foreach ($postTypes as $postType) {
                 $names[] = $postType->name;
             }

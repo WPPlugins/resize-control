@@ -23,12 +23,11 @@ function deactivateAllTabLinks() {
   }
 }
 
-function openTab(evt, cityName, activePage = null) {
+function openTab(evt, tabName, activePage = null) {
   hideAllTabContent();
   deactivateAllTabLinks();
 
-  console.log(cityName);
-  document.getElementById(cityName).style.display = "block";
+  document.getElementById(tabName).style.display = "block";
 
   const targetElement = activePage
     ? document.getElementById(activePage)
@@ -116,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   const toggleResizeDimensionsField = (el, e) => {
-    console.log(el, e);
     if (e.checked) {
       el.classList.remove("cursor-not-allowed");
       el.classList.remove("pointer-events-none");

@@ -3,6 +3,10 @@
 $settings = Reco\RecoSettings::getSettings(true);
 if (defined('RECO_PREMIUM_PLUGINFILE')) {
     $license = new Reco\Premium\RecoLicense();
+    $licenseData = $license->getLicenseData();
+    $valid = $license->isValidRegistration($licenseData) ? true : false;
+    $licenseKey = isset($licenseData['key']) ? $licenseData['key'] : '';
+    $validUntil = isset($licenseData['validuntil']) ? $licenseData['validuntil'] : '';
 }
 ?>
 <main class="h-full mt-6 mr-6 bg-white rounded-md shadow-md">
@@ -16,8 +20,8 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
             <?php
                 $name = __('Mr. Unknown', 'resize-control');
                 $plan = __('Free plan', 'resize-control');
-                if (defined('RECO_PREMIUM_PLUGINFILE')) {
-                    $name = $license->getName();
+                if (defined('RECO_PREMIUM_PLUGINFILE') && $valid) {
+                    $name = $license->getName() ?? __('Mr. Unknown', 'resize-control');
                     $plan = __('Pro plan', 'resize-control');
                 }
             ?>
@@ -36,28 +40,33 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                 <p class="inline text-base font-medium align-middle text-tuning-text font-inter"><?php _e('Per post type', 'resize-control'); ?></p>
                 <div class="pl-16 mt-2 bg-white">
                     <?php 
-                        if (defined('RECO_PREMIUM_PLUGINFILE')) {
-                            $licenseData = $license->getLicenseData();
-                            if ($license->isValidRegistration($licenseData)) {
-                                ?>
-                                <ul class="pb-2">
-                                    <?php
-                                        $postTypes = get_post_types(array('public' => true), 'objects');
-                                        foreach ($postTypes as $postType) {
-                                            $name = $postType->labels->name;
-                                            $slug = $postType->name;
-                                            ?>
+                        if (defined('RECO_PREMIUM_PLUGINFILE') && $valid) {
+                            ?>
+                            <ul class="pb-2 relative post-sublist">
+                                <?php
+                                    $postTypes = get_post_types(array('public' => true), 'objects');
 
-                                            <li id="menu-item-<?php echo esc_attr($slug) ?>" onclick="openTab(event, '<?php echo esc_attr($slug) ?>', 'perPostType')" class="pt-2 text-base font-medium text-left font-inter text-tuning-text">
-                                                <?php echo esc_html($name) ?>
-                                            </li>
-                                        <?php
-                                        }
-                                    ?>
-                                </ul>
-                            <?php 
-                            }
-                        } 
+                                    //Remove media from the list
+                                    unset($postTypes['attachment']);
+
+                                    //Add general to the top of the list
+                                    $postTypes = array_merge(['general' => (object) ['labels' => (object) ['name' => __('General', 'resize-control')], 'name' => 'perposttypeform']], $postTypes);
+                                    
+
+                                    foreach ($postTypes as $postType) {
+                                        $name = $postType->labels->name;
+                                        $slug = $postType->name;
+                                        ?>
+
+                                        <li id="menu-item-<?php echo esc_attr($slug) ?>" onclick="openTab(event, '<?php echo esc_attr($slug) ?>', 'perPostType')" class="pt-2 relative text-base font-normal text-left font-inter text-tuning-text">
+                                            <?php echo esc_html($name) ?>
+                                        </li>
+                                    <?php
+                                    }
+                                ?>
+                            </ul>
+                        <?php 
+                        }
                     ?>
                 </div>
             </button>
@@ -144,10 +153,6 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                 </div>
                 <?php
                     if (defined('RECO_PREMIUM_PLUGINFILE')) { 
-                        $licenseData = $license->getLicenseData();
-                        $valid = $license->isValidRegistration($licenseData) ? true : false;
-                        $licenseKey = isset($licenseData['key']) ? $licenseData['key'] : '';
-                        $validUntil = isset($licenseData['validuntil']) ? $licenseData['validuntil'] : '';
                 ?>
                 <div class="mb-6 rounded-md border-[1px] border-tuning-stroke max-w-[600px] mt-6">
                     <div class="py-3 px-5 border-b-[1px] border-tuning-stroke">
@@ -169,13 +174,13 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                                         </div>
                                         <?php wp_nonce_field('recoConnect'); ?>
                                         <?php if ($valid) { ?>
-                                            <div class="inline-flex p-6 mt-6 mr-6 rounded-md shadow tablinks">
+                                            <div class="inline-flex p-6 mt-6 mr-6 rounded-md shadow">
                                                     <div class="roundedp-[14px]">
                                                         <img class="inline" src="<?php echo esc_attr(plugins_url('assets/greencheck.svg', dirname(__FILE__))) ?>" />
                                                     </div>
                                                     <div class="pl-[14px]">
                                                         <p class="inline text-base font-medium text-black font-inter"><b><?php _e('Active', 'resize-control'); ?></b></p>
-                                                        <p class="text-sm text-tuning-text font-inter"><?php _e('Your code is valid until', 'resize-control'); echo esc_html($validUntil) ?></p>
+                                                        <p class="text-sm text-tuning-text font-inter"><?php _e('Your code is valid until ', 'resize-control'); echo esc_html($validUntil) ?></p>
                                                     </div>
                                                 </div>
                                                 <input type ="hidden" name="action" value="recoDisconnect">
@@ -217,8 +222,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                     <p class="text-sm text-tuning-text font-inter"><?php _e('Select your resize settings per post type', 'resize-control'); ?></p>
                     </div>
                 </div>
-                <div class="flex flex-wrap">
-
+                <div class="flex flex-wrap <?php echo (defined('RECO_PREMIUM_PLUGINFILE') && !$valid) ? 'not-activated' : ''; ?>">
                     <?php
                     //general needs to be posttype
                     $general = $settings['imageoptions'][0]['general'];
@@ -226,45 +230,50 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                     $height = $general['height'] ? $general['height'] : '700';
                     ?>
 
-                    <a onclick="openTab(event, 'perposttypeform', 'perPostType')" href="#" class="inline-flex p-6 mt-6 mr-6 rounded-md shadow tablinks shrink-0 min-w-52">
-                        <div class="rounded bg-tuning-gray p-[14px]">
-                            <img class="inline" src="<?php echo esc_attr(plugins_url('assets/gridactive.svg', dirname(__FILE__))) ?>" />
-                        </div>
-                        <div class="pl-[14px]">
-                            <p class="inline text-base font-medium text-black font-inter"><?php _e('Default', 'resize-control'); ?></p>
-                            <p class="text-sm text-tuning-text font-inter"><?php
-                                if ($general['enableResizeDimensions'] == 0) {
-                                    echo wp_kses(
-                                        "<p style='color:#00000036;' class='text-sm line-through opacity-50 font-inter'><span class='text-tuning-text'>" . esc_html($width) . " x " . esc_html($height) . "</span></p>", 
-                                        [
-                                            'p' => [
-                                                'style' => [],
-                                                'class' => [],
-                                            ],
-                                            'span' => [
-                                                'class' => [],
-                                            ],
-                                        ]
-                                    );
-                                } else {
-                                    echo wp_kses(
-                                        "<p class='text-sm text-tuning-text font-inter whitespace-nowrap'>" . esc_html($width) . " x " . esc_html($height) . "</p>",
-                                        [
-                                            'p' => [
-                                                'style' => [],
-                                                'class' => [],
-                                            ],
-                                        ]
-                                    );
-                                }
-                            ?></p>
-                        </div>
-                    </a>
+                    <div class="flex justify-between w-auto mt-6 mr-6 rounded-md shadow tablinks shrink-0">
+                        <a onclick="openTab(event, 'perposttypeform', 'perPostType')" href="#" class="inline-flex p-6">
+                            <div class="rounded bg-tuning-gray p-[14px]">
+                                <img class="inline" src="<?php echo esc_attr(plugins_url('assets/gridactive.svg', dirname(__FILE__))) ?>" />
+                            </div>
+                            <div class="pl-[14px]">
+                                <p class="inline text-base font-medium text-black font-inter"><?php _e('Default', 'resize-control'); ?></p>
+                                <p class="text-sm text-tuning-text font-inter"><?php
+                                    if ($general['enableResizeDimensions'] == 0) {
+                                        echo wp_kses(
+                                            "<p style='color:#00000036;' class='text-sm line-through opacity-50 font-inter'><span class='text-tuning-text'>" . esc_html($width) . " x " . esc_html($height) . "</span></p>", 
+                                            [
+                                                'p' => [
+                                                    'style' => [],
+                                                    'class' => [],
+                                                ],
+                                                'span' => [
+                                                    'class' => [],
+                                                ],
+                                            ]
+                                        );
+                                    } else {
+                                        echo wp_kses(
+                                            "<p class='text-sm text-tuning-text font-inter whitespace-nowrap'>" . esc_html($width) . " x " . esc_html($height) . "</p>",
+                                            [
+                                                'p' => [
+                                                    'style' => [],
+                                                    'class' => [],
+                                                ],
+                                            ]
+                                        );
+                                    }
+                                ?></p>
+                            </div>
+                        </a>
+                    </div>
                     <?php
                     if (defined('RECO_PREMIUM_PLUGINFILE')) {
-                        if ($license->isValidRegistration($licenseData)) {
                         //Get all post types
                         $postTypes = get_post_types(array('public' => true), 'objects');
+
+                        //Remove media from the list
+                        unset($postTypes['attachment']);
+
                         foreach ($postTypes as $postType) {
                             $name = $postType->labels->name;
                             $slug = $postType->name;
@@ -309,26 +318,26 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                                         ?></p>
                                     </div>
                                 </a>
-                                <div class="shadow-inner bg-gray-50 rounded-r-md">
-                                    <div class="flex items-center h-full px-2">
-                                        <input id="<?php echo esc_attr('imageSettings-' . $slug) ?>" name="enablePostType" tooltip="<?php _e('Enable different resizing for this posttype', 'resize-control'); ?>" class="p-0 m-0 shadow-sm focus:ring-0 tuning-checkbox" type="checkbox" <?php echo esc_attr($enabled) ?>>
+                                <div class="check-shadow bg-gray-50 rounded-r-md">
+                                    <div class="flex items-center h-full px-2" tooltip="<?php _e('Enable different resizing for this posttype', 'resize-control'); ?>">
+                                        <input id="<?php echo esc_attr('imageSettings-' . $slug) ?>" name="enablePostType" class="p-0 m-0 shadow-sm focus:ring-0 tuning-checkbox" type="checkbox" <?php echo esc_attr($enabled) ?>>
                                     </div>
                                 </div>
                             </div>
                             <?php
                             }
-                        } else {
-                            echo wp_kses(
-                                '<br><p class="self-center text-red-800">' . __('Please, connect your license to change other posttypes.', 'resize-control') . '</p>',
-                                [
-                                    'p' => [
-                                        'style' => [],
-                                        'class' => [],
-                                    ],
-                                    'br' => [],
-                                ]
-                            );
-                        }
+                            if (!$valid) {
+                                echo wp_kses(
+                                    '<p class="self-end mt-3 w-full text-red-800">' . __('Please, connect your license to change other posttypes.', 'resize-control') . '</p>',
+                                    [
+                                        'p' => [
+                                            'style' => [],
+                                            'class' => [],
+                                        ],
+                                        'br' => [],
+                                    ]
+                                );
+                            }
                     } else {
                     ?>
                     <div class="relative">
@@ -381,6 +390,9 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
         <?php } else {
                 if ($license->isValidRegistration($licenseData)) {
                     $postTypes = get_post_types(array('public' => true), 'objects');
+
+                    //Remove media from the list
+                    unset($postTypes['attachment']);
 
                     foreach ($postTypes as $postType) {
                         $name = $postType->labels->name;

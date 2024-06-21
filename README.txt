@@ -1,4 +1,4 @@
-=== Resize Control - Compress and resize future uploaded images ===
+=== Resize Control - Compress and resize images after upload ===
 Contributors: joeriebeekie, vzrowan
 Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
@@ -44,7 +44,7 @@ Contact support <a href="https://tuningwp.com/my-account/support/" target="_blan
 6. Enter "Image dimensions," check the option to convert png to jpg, and set the compression level.
 7. Click "Save." All future uploads should now be automatically resized and compressed.
 
-https://www.youtube.com/watch?v=p0H2mULMRhE&t=4s
+https://www.youtube.com/watch?v=p0H2mULMRhE&t=3s
 
 == Frequently Asked Questions ==
 = What file types does Resize Control support? =
@@ -69,6 +69,13 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
+= 1.0.3 [June 21, 2024] =
+- Added: Premium styles and features.
+- Fix: Added all tooltips to translations.
+- Fix: Minor styling tweaks.
+- Fix: Minor js optimisations.
+- Change: plugin title.
+
 = 1.0.2 [Apr 14, 2024] =
 - Added: Extra install, features and FAQ documentation.
 - Added: Preview plugin support.

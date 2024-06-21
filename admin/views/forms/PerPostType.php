@@ -91,7 +91,7 @@
                                 <label for="bgcolor" class="block text-base font-medium"><?php _e('Background color', 'resize-control'); ?></label>
                                 <div class="flex gap-5 mt-1">
                                     <input type="text" name="bgcolor" id="bgcolor" class="block w-full py-2 pl-3 border-gray-300 rounded-md shadow-sm focus:ring-tuning-blue focus:border-tuning-blue sm:text-sm" placeholder="#FFFFFF">
-                                    <div class="flex-shrink-0 w-10 h-10 rounded border-gray-300 border"></div>
+                                    <div class="flex-shrink-0 w-10 h-10 border border-gray-300 rounded"></div>
                                 </div>
                             </div>
                             </section>
