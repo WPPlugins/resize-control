@@ -22,7 +22,7 @@ class RecoReplaceScripts
             }
 
             $plupload_script = [
-                'path' => plugin_dir_url(RECO_PLUGINFILE) . '/admin/js/vendor/plupload.min.js',
+                'path' => plugin_dir_url(RECO_PLUGINFILE) . '/admin/js/vendor/plupload.js',
                 'deps' => [ 'moxiejs' ],
                 'ver'  => '2.1.9',
             ];

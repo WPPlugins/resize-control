@@ -3,7 +3,7 @@ Contributors: joeriebeekie, vzrowan
 Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
 Tested up to: 6.5
-Stable tag: 1.0.2
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,11 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
+= 1.0.4 [June 26, 2024] =
+- Add: Background color shadow.
+- Fix: Premium posttype sizing.
+- Fix: Posttype hitbox size.
+
 = 1.0.3 [June 21, 2024] =
 - Added: Premium styles and features.
 - Fix: Added all tooltips to translations.

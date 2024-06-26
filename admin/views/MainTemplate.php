@@ -283,7 +283,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                             $height = $general['height'] ? $general['height'] : '700';
                             $enabled = $general['enabled'] ? 'checked' : '';
                             ?>
-                            <div class="flex justify-between w-56 mt-6 mr-6 rounded-md shadow tablinks shrink-0">
+                            <div class="flex justify-between mt-6 mr-6 rounded-md shadow tablinks shrink-0">
                                 <a onclick="openTab(event, '<?php echo esc_attr($slug) ?>', 'perPostType')" href="#" class="inline-flex p-6">
                                     <div class="rounded bg-tuning-gray p-[14px]">
                                         <img class="inline" src="<?php echo esc_attr(plugins_url('assets/grid.svg', dirname(__FILE__))) ?>" />
