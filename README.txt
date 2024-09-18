@@ -2,8 +2,8 @@
 Contributors: joeriebeekie, vzrowan
 Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
-Tested up to: 6.5
-Stable tag: 1.0.5
+Tested up to: 6.6
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,11 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
+= 1.0.6 [July 17, 2024] =
+- Fix: Tested for WordPress 6.6.
+- Fix: Added translation to all tooltips
+- Fix: PRO color picker bug
+
 = 1.0.5 [July 5, 2024] =
 - Fix: Not loading media library.
 

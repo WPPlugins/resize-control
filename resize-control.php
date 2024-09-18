@@ -4,7 +4,7 @@
  * Plugin Name:       Resize Control
  * Plugin URI:        https://tuningwp.com
  * Description:       Automate all your media resolutions and sizes for you and your wp accounts to save time, site speed and disk space and bandwith.
- * Version:           1.0.5
+ * Version:           1.0.6
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            TuningWP
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('RECO_VERSION', '1.0.5');
+define('RECO_VERSION', '1.0.6');
 define('RECO_PLUGINROOT', __DIR__);
 define('RECO_PLUGINFILE', __FILE__);
 

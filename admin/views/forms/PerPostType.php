@@ -134,7 +134,7 @@
                         </div>
                         <div class="pb-5 mt-5">
                             <p class="mb-2 text-base font-medium"><?php _e('Compression level', 'resize-control'); ?>
-                                <span tooltip="The higher the number, the smaller the file" class="inline-block cursor-help ml-1 w-6 h-6 leading-[1.4rem] text-center align-middle border border-gray-300 border-solid rounded-full">
+                                <span tooltip="<?php _e('The higher the number, the smaller the file', 'resize-control'); ?>" class="inline-block cursor-help ml-1 w-6 h-6 leading-[1.4rem] text-center align-middle border border-gray-300 border-solid rounded-full">
                                     i
                                 </span>
                             </p>
