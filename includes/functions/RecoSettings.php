@@ -18,7 +18,7 @@ class RecoSettings
      */
     protected static $defaults = array(
         'ignoredroles' => '',
-        'enableresize' => false
+        'enableresize' => true
     );
     /**
      * Get saved settings

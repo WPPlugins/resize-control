@@ -4,7 +4,7 @@
         <div class="pt-6 ml-6" id="imageSettingsGeneral">
                 <div class="flex items-start justify-between">
                     <div>
-                    <h2 class="text-2xl font-semibold font-inter"><?php _e('Default resize settings', 'resize-control'); ?></h2>
+                    <h2 class="text-2xl font-semibold font-inter"><?php _e('Resize settings for all media', 'resize-control'); ?></h2>
                     <p class="text-sm text-tuning-text font-inter"><?php _e('Select your resize settings for all post types', 'resize-control'); ?></p>
                     </div>
                     <a id="saveSettings" href="#" class="mr-6 reco-button"><?php _e('Save', 'resize-control'); ?></a>
@@ -52,7 +52,7 @@
 
                         <div class="mt-5">
                             <?php
-                            $resize = $general['enableResizeDimensions'];
+                            $resize = isset($general['enableResizeDimensions']) ? $general['enableResizeDimensions'] : '';
                             if ($resize == 'true') {
                                 $resize = 'checked';
                             } else {
@@ -119,7 +119,7 @@
                         </div>
                         <div class="mt-5">
                             <?php
-                            $convert = $general['convert'];
+                            $convert = isset($general['convert']) ? $general['convert'] : '';
                             if ($convert == 'true') {
                                 $convert = 'checked';
                             } else {
@@ -139,11 +139,11 @@
                                 </span>
                             </p>
                             <?php
-                            $compression = $general['compression'] ? $general['compression'] : 0;
+                            $compression = isset($general['compression']) ? $general['compression'] : 0;
                             $progress = ($compression / 100) * 100;
                             ?>
                             <div class="range">
-                                <input style="<?php echo esc_attr("background: linear-gradient(to right, #4272F9 ${progress}0%, #ccc ${progress}%)") ?>" type="range" min="0" max="10" value="<?php echo esc_attr($compression) ?>" id="range2" class="range-input" /> 
+                                <input style="<?php echo esc_attr("background: linear-gradient(to right, #4272F9 {$progress}0%, #ccc {$progress}%)") ?>" type="range" min="0" max="10" value="<?php echo esc_attr($compression) ?>" id="range2" class="range-input" /> 
                                 <div class="inline float-left text-sm font-medium text-gray-500 value2"><?php echo esc_attr($compression) ?></div>
                                 <div class="inline float-right text-sm font-medium text-gray-500">10</div>
                             </div>

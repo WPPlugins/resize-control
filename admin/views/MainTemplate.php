@@ -37,7 +37,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
             </button>
             <button id="perPostType" class="pt-2 tablinks" onclick="openTab(event, 'perposttype', 'perPostType')">
                 <img class="inline pl-10 pr-1" src="<?php echo esc_attr(plugins_url('assets/grid.svg', dirname(__FILE__))) ?>" />
-                <p class="inline text-base font-medium align-middle text-tuning-text font-inter"><?php _e('Per post type', 'resize-control'); ?></p>
+                <p class="inline text-base font-medium align-middle text-tuning-text font-inter"><?php _e('Resize options', 'resize-control'); ?></p>
                 <div class="pl-16 mt-2 bg-white">
                     <?php 
                         if (defined('RECO_PREMIUM_PLUGINFILE') && $valid) {
@@ -50,7 +50,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                                     unset($postTypes['attachment']);
 
                                     //Add general to the top of the list
-                                    $postTypes = array_merge(['general' => (object) ['labels' => (object) ['name' => __('General', 'resize-control')], 'name' => 'perposttypeform']], $postTypes);
+                                    $postTypes = array_merge(['general' => (object) ['labels' => (object) ['name' => __('All media', 'resize-control')], 'name' => 'perposttypeform']], $postTypes);
                                     
 
                                     foreach ($postTypes as $postType) {
@@ -136,7 +136,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                         <div>
                             <?php
                             //enable resize
-                            $checked = '';
+                            $checked = 'checked';
                             if (isset($settings['enableresize'])) {
                                 if ($settings['enableresize'] == 1) {
                                     $checked = 'checked';
@@ -222,7 +222,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
         <div id="perposttype" class="pt-6 ml-6 tabcontent">
                 <div class="flex items-start justify-between">
                     <div>
-                    <h2 class="text-2xl font-semibold font-inter"><?php _e('Per post type', 'resize-control'); ?></h2>
+                    <h2 class="text-2xl font-semibold font-inter"><?php _e('Resize options', 'resize-control'); ?></h2>
                     <p class="text-sm text-tuning-text font-inter"><?php _e('Select your resize settings per post type', 'resize-control'); ?></p>
                     </div>
                 </div>
@@ -230,8 +230,11 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                     <?php
                     //general needs to be posttype
                     $general = isset($settings['imageoptions'][0]['general']) ? $settings['imageoptions'][0]['general'] : [];
-                    $width = $general['width'] ? $general['width'] : '700';
-                    $height = $general['height'] ? $general['height'] : '700';
+                    $width = isset($general['width']) ? $general['width'] : '700';
+                    $height = isset($general['height']) ? $general['height'] : '700';
+
+                    $enableResize = isset($general['enableResizeDimensions']) ? $general['enableResizeDimensions'] : 0;
+
                     ?>
 
                     <div class="flex justify-between w-auto mt-6 mr-6 rounded-md shadow tablinks shrink-0">
@@ -240,9 +243,9 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                                 <img class="inline" src="<?php echo esc_attr(plugins_url('assets/gridactive.svg', dirname(__FILE__))) ?>" />
                             </div>
                             <div class="pl-[14px]">
-                                <p class="inline text-base font-medium text-black font-inter"><?php _e('Default', 'resize-control'); ?></p>
+                                <p class="inline text-base font-medium text-black font-inter"><?php _e('All media', 'resize-control'); ?></p>
                                 <p class="text-sm text-tuning-text font-inter"><?php
-                                    if ($general['enableResizeDimensions'] == 0) {
+                                    if ($enableResize == 0) {
                                         echo wp_kses(
                                             "<p style='color:#00000036;' class='text-sm line-through opacity-50 font-inter'><span class='text-tuning-text'>" . esc_html($width) . " x " . esc_html($height) . "</span></p>", 
                                             [
@@ -281,11 +284,17 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                         foreach ($postTypes as $postType) {
                             $name = $postType->labels->name;
                             $slug = $postType->name;
-                            $general = $settings['imageoptions'][0][$slug];
+                            $general = isset($settings['imageoptions'][0][$slug]) ? $settings['imageoptions'][0][$slug] : [];
 
-                            $width = $general['width'] ? $general['width'] : '700';
-                            $height = $general['height'] ? $general['height'] : '700';
-                            $enabled = $general['enabled'] ? 'checked' : '';
+                            $width = isset($general['width']) ? $general['width'] : '700';
+                            $height = isset($general['height']) ? $general['height'] : '700';
+
+                        
+                            $enabled = '';
+                            if (isset($general['enabled'])) {
+                                $enabled = $general['enabled'] ? 'checked' : '';
+                            }
+
                             ?>
                             <div class="flex justify-between w-56 mt-6 mr-6 rounded-md shadow tablinks shrink-0">
                                 <a onclick="openTab(event, '<?php echo esc_attr($slug) ?>', 'perPostType')" href="#" class="inline-flex p-6">
@@ -295,7 +304,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                                     <div class="pl-[14px]">
                                         <p class="inline text-base font-medium text-black font-inter"><?php echo esc_html($name) ?></p>
                                         <p class="text-sm text-tuning-text font-inter"><?php
-                                            if ($general['enableResizeDimensions'] == 0) {
+                                            if ($enableResize == 0) {
                                                 echo wp_kses(
                                                     "<p style='color:#00000036;' class='text-sm line-through opacity-50 font-inter'><span class='text-tuning-text'>" . esc_html($width) . " x " . esc_html($height) . "</span></p>",
                                                     [
@@ -366,7 +375,6 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                 <div class="mt-12 mb-6 max-w-[600px] flex">
                     <div class="w-1/2">
                     <h3 class="text-2xl font-semibold font-inter">Upgrade to pro</h3>
-                    <p><em>Coming soon</em></p>
                     <ul class="mt-5">
                         <li class="flex py-1 text-sm text-tuning-text font-inter"><svg class="flex-shrink-0 mr-3" width="20" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" fill="#4272F9"/><path d="M7.25 11.375L10.25 14.375L14.75 7.625" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><?php _e('Convert any image automaticly to JPG or WEBP', 'resize-control'); ?></li>
                         <li class="flex py-1 text-sm text-tuning-text font-inter"><svg class="flex-shrink-0 mr-3" width="20" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" fill="#4272F9"/><path d="M7.25 11.375L10.25 14.375L14.75 7.625" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><?php _e('Cover, contain, fill and scale down resize method', 'resize-control'); ?></li>
