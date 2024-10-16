@@ -42,7 +42,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                     <?php 
                         if (defined('RECO_PREMIUM_PLUGINFILE') && $valid) {
                             ?>
-                            <ul class="pb-2 relative post-sublist">
+                            <ul class="relative pb-2 post-sublist">
                                 <?php
                                     $postTypes = get_post_types(array('public' => true), 'objects');
 
@@ -58,7 +58,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                                         $slug = $postType->name;
                                         ?>
 
-                                        <li id="menu-item-<?php echo esc_attr($slug) ?>" onclick="openTab(event, '<?php echo esc_attr($slug) ?>', 'perPostType')" class="pt-2 relative text-base font-normal text-left font-inter text-tuning-text">
+                                        <li id="menu-item-<?php echo esc_attr($slug) ?>" onclick="openTab(event, '<?php echo esc_attr($slug) ?>', 'perPostType')" class="relative pt-2 text-base font-normal text-left font-inter text-tuning-text">
                                             <?php echo esc_html($name) ?>
                                         </li>
                                     <?php
@@ -97,7 +97,11 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                                 $slug = $key;
 
                                 //$settings['ignoredroles'] is a comma seperated string of ignored roles we need to convert to an array
-                                $ignoredroles = explode(',', $settings['ignoredroles']);
+                                if (isset($settings['ignoredroles'])) {
+                                    $ignoredroles = explode(',', $settings['ignoredroles']);
+                                } else {
+                                    $ignoredroles = [];
+                                }
 
                                 //if $settings['ignoredroles'] contains $slug, add checked to the checkbox
                                 if (in_array($slug, $ignoredroles)) {
@@ -132,10 +136,11 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                         <div>
                             <?php
                             //enable resize
-                            if ($settings['enableresize'] == 1) {
-                                $checked = 'checked';
-                            } else {
-                                $checked = '';
+                            $checked = '';
+                            if (isset($settings['enableresize'])) {
+                                if ($settings['enableresize'] == 1) {
+                                    $checked = 'checked';
+                                }
                             }
                             ?>
                             <style>
@@ -198,7 +203,6 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                 <div class="mb-6 mt-12 max-w-[600px] flex">
                     <div class="w-1/2">
                     <h3 class="text-2xl font-semibold font-inter"><?php _e('Upgrade to pro', 'resize-control'); ?></h3>
-                    <p><em><?php _e('Coming soon', 'resize-control'); ?></em></p>
                     <ul class="mt-5">
                         <li class="flex py-1 text-sm text-tuning-text font-inter"><svg class="flex-shrink-0 mr-3" width="20" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" fill="#4272F9"/><path d="M7.25 11.375L10.25 14.375L14.75 7.625" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><?php _e('Convert any image automaticly to JPG or WEBP', 'resize-control'); ?></li>
                         <li class="flex py-1 text-sm text-tuning-text font-inter"><svg class="flex-shrink-0 mr-3" width="20" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="11" fill="#4272F9"/><path d="M7.25 11.375L10.25 14.375L14.75 7.625" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><?php _e('Cover, contain, fill and scale down resize method', 'resize-control'); ?></li>
@@ -225,7 +229,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                 <div class="flex flex-wrap <?php echo (defined('RECO_PREMIUM_PLUGINFILE') && !$valid) ? 'not-activated' : ''; ?>">
                     <?php
                     //general needs to be posttype
-                    $general = $settings['imageoptions'][0]['general'];
+                    $general = isset($settings['imageoptions'][0]['general']) ? $settings['imageoptions'][0]['general'] : [];
                     $width = $general['width'] ? $general['width'] : '700';
                     $height = $general['height'] ? $general['height'] : '700';
                     ?>
@@ -283,7 +287,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                             $height = $general['height'] ? $general['height'] : '700';
                             $enabled = $general['enabled'] ? 'checked' : '';
                             ?>
-                            <div class="flex justify-between mt-6 mr-6 rounded-md shadow tablinks shrink-0">
+                            <div class="flex justify-between w-56 mt-6 mr-6 rounded-md shadow tablinks shrink-0">
                                 <a onclick="openTab(event, '<?php echo esc_attr($slug) ?>', 'perPostType')" href="#" class="inline-flex p-6">
                                     <div class="rounded bg-tuning-gray p-[14px]">
                                         <img class="inline" src="<?php echo esc_attr(plugins_url('assets/grid.svg', dirname(__FILE__))) ?>" />
@@ -328,7 +332,7 @@ if (defined('RECO_PREMIUM_PLUGINFILE')) {
                             }
                             if (!$valid) {
                                 echo wp_kses(
-                                    '<p class="self-end mt-3 w-full text-red-800">' . __('Please, connect your license to change other posttypes.', 'resize-control') . '</p>',
+                                    '<p class="self-end w-full mt-3 text-red-800">' . __('Please, connect your license to change other posttypes.', 'resize-control') . '</p>',
                                     [
                                         'p' => [
                                             'style' => [],

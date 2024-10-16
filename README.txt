@@ -3,13 +3,14 @@ Contributors: joeriebeekie, vzrowan
 Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
 Tested up to: 6.6
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Auto resize, optimize images; ensure compression for WP accounts to save time, speed, space, and bandwidth.
 
 == Description ==
+Try the plugin in <a href="https://tastewp.org/plugins/resize-control" target="_blank">sandbox mode</a>.<br><br>
 **Auto resize and compress all your future uploads. Automate all your media resolutions and sizes for you and your wp accounts to save time, site speed, SEO score, disk space and bandwidth. This is a free and easy-to-use plugin that updates frequently. Created by the team behind <a href="https://www.runningwombat.com/tools/image/" target="_blank">Running Wombat</a>.**
 
 == Features ==
@@ -22,13 +23,15 @@ Auto resize, optimize images; ensure compression for WP accounts to save time, s
 - No change in the upload process at all.
 - Easy setup.
 
-== Pro Version Coming Soon ==
-The Pro version of Resize Control will offer advanced features such as:
+== Try our PRO version ==
+The Pro version of Resize Control offers advanced features such as:
 
 - Customize resize control per post type, allowing for different settings for products, blogs, etc.
 - Convert any image automatically to JPG or WEBP, not just PNG to JPG.
 - Choose between different resize methods: cover, contain, fill, and scale down.
 - Set default background colors for resizing.
+
+Find it here <a href="https://tuningwp.com/resize-control/" target="_blank">Resize control PRO</a>
 
 **Do you have a question or suggestion**
 
@@ -69,6 +72,11 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
+= 1.0.7 [October 16, 2024] =
+- Add: Integration with TasteWP
+- Tweak: Removed coming soon from PRO version.
+- Fix: Minor warnings on dashboard
+
 = 1.0.6 [July 17, 2024] =
 - Fix: Tested for WordPress 6.6.
 - Fix: Added translation to all tooltips
