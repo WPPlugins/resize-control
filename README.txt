@@ -2,8 +2,8 @@
 Contributors: joeriebeekie, vzrowan
 Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
-Tested up to: 6.6
-Stable tag: 1.0.9
+Tested up to: 6.8.1
+Stable tag: 1.0.91
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
+= 1.0.91 [May 13, 2025] =
+- Fix: Tested for WordPress 6.8.1
+
 = 1.0.7 - 1.0.9 [October 16, 2024] =
 - Add: Integration with TasteWP
 - Tweak: Removed coming soon from PRO version.
