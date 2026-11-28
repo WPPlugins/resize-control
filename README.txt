@@ -2,8 +2,8 @@
 Contributors: joeriebeekie, vzrowan
 Tags: resize, optimize, image, auto, compression
 Requires at least: 5.8
-Tested up to: 6.8.1
-Stable tag: 1.0.91
+Tested up to: 7.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,22 +16,18 @@ Try the plugin in <a href="https://tastewp.org/plugins/resize-control" target="_
 == Features ==
 - Automatically optimize all future uploads.
 - Set maximum image dimensions.
-- Convert PNGs to JPGs.
+- Choose the resize method: scale, contain or cover.
+- Set a background color for resizing.
+- Convert images to JPG, PNG or WEBP, or only PNG to JPG.
 - Set compression level from 0 to 10 (also for PNG).
+- Different settings per post type, for example for products or blog posts.
+- Compression and conversion also apply to the image sizes WordPress generates, and to uploads in the block editor.
 - Ignore roles for all set resize settings.
 - Don't leave unnecessary files on the server.
 - No change in the upload process at all.
 - Easy setup.
 
-== Try our PRO version ==
-The Pro version of Resize Control offers advanced features such as:
-
-- Customize resize control per post type, allowing for different settings for products, blogs, etc.
-- Convert any image automatically to JPG or WEBP, not just PNG to JPG.
-- Choose between different resize methods: cover, contain, fill, and scale down.
-- Set default background colors for resizing.
-
-Find it here <a href="https://tuningwp.com/resize-control/" target="_blank">Resize control PRO</a>
+All features of the former Pro version are included for free since version 1.1.0.
 
 **Do you have a question or suggestion**
 
@@ -43,8 +39,8 @@ Contact support <a href="https://tuningwp.com/my-account/support/" target="_blan
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. In the dashboard sidebar, click on "Resize control" to go to the "general" screen.
 4. Here, you can activate resizing globally and you can choose which WP roles shouldn't be affected by the resize/optimization options (e.g., the admin role).
-5. Now go to "Per post type" in the sidebar and click "default" to set overarching options for all post types.
-6. Enter "Image dimensions," check the option to convert png to jpg, and set the compression level.
+5. Now go to "Resize options" in the sidebar and click "All media" to set overarching options for all post types. Turn on a post type to give it its own settings.
+6. Enter "Image dimensions", choose a resize method and file format, and set the compression level.
 7. Click "Save." All future uploads should now be automatically resized and compressed.
 
 https://www.youtube.com/watch?v=p0H2mULMRhE&t=3s
@@ -72,6 +68,25 @@ Images uploaded before installing this plugin won't get resized.
 3. Per post type overview
 
 == Changelog ==
+= 1.1.0 [November 28, 2026] =
+- Add: All features of the former Pro version are now included for free: settings per post type, resize methods (scale, contain, cover), background color and conversion to JPG, PNG or WEBP.
+- Add: New "Only PNG to JPG" conversion option. Existing "Convert PNG to JPG" settings are kept.
+- Add: Compression and file format now also apply to the image sizes WordPress generates (thumbnail, medium, large and so on) and to uploads that skip the browser step, such as uploads in the block editor and the REST API. Per post type settings are used when the upload belongs to a post.
+- Add: Notice that the Resize control premium addon is no longer needed and can be removed.
+- Add: Tooltip that explains "Ignore roles".
+- Add: Tooltip that explains the resize methods.
+- Tweak: Pro badges, "Upgrade to pro" blocks and the license screen are switched off.
+- Tweak: Settings are validated when saved (dimensions, compression level, format, method, background color and roles).
+- Tweak: The upload script only gets the settings that apply to the current screen and user.
+- Tweak: Scripts and styles are versioned, so browsers load the new files after an update.
+- Tweak: Updated the translation template with all new texts.
+- Fix: The upload script no longer exposes the full user object, including the password hash, in the page source.
+- Fix: The "Enable resize" switch now shows the saved state after it was turned off.
+- Fix: File extensions in capitals (for example .PNG) are now converted correctly.
+- Fix: Removed a request for a script file that did not exist.
+- Fix: Duplicate element IDs on the settings page.
+- Fix: Tested for WordPress 7.2.
+
 = 1.0.91 [May 13, 2025] =
 - Fix: Tested for WordPress 6.8.1
 

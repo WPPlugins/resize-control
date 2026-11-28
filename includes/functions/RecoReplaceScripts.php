@@ -24,7 +24,7 @@ class RecoReplaceScripts
             $plupload_script = [
                 'path' => plugin_dir_url(RECO_PLUGINFILE) . '/admin/js/vendor/plupload.min.js',
                 'deps' => [ 'moxiejs' ],
-                'ver'  => '2.1.9',
+                'ver'  => RECO_VERSION,
             ];
 
             if ($scripts instanceof \WP_Scripts) {
@@ -33,24 +33,14 @@ class RecoReplaceScripts
                 wp_enqueue_script('plupload', $plupload_script['path'], $plupload_script['deps'], $plupload_script['ver']); // @codingStandardsIgnoreLine
             }
 
+            // Only the options that apply to this screen and user, resolved server side.
+            // Named recoconfig (before 1.1.0: recosettings) so the retired premium addon,
+            // which still localizes recosettings, cannot override it.
+            $config = RecoSettings::clientConfig();
             if ($scripts instanceof \WP_Scripts) {
-                $scripts->localize(
-                    'plupload',
-                    'recosettings',
-                    [
-                        'recosettings' => RecoSettings::getSettings(true),
-                        'recouser' => wp_get_current_user(),
-                    ]
-                );
+                $scripts->localize('plupload', 'recoconfig', $config);
             } else {
-                wp_localize_script(
-                    'plupload',
-                    'recosettings',
-                    [
-                        'recosettings' => RecoSettings::getSettings(true),
-                        'recouser' => wp_get_current_user(),
-                    ]
-                );
+                wp_localize_script('plupload', 'recoconfig', $config);
             }
         }
     }

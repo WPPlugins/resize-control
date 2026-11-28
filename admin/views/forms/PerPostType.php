@@ -1,5 +1,11 @@
 <?php
-    if (!defined('ABSPATH')) exit; // Exit if accessed directly      
+    /**
+     * Free-edition settings form with locked Pro fields and Pro badges.
+     *
+     * Not loaded since 1.1.0: all former Pro features are included and the form is
+     * ImageOptionsForm.php. Kept for a possible future free/Pro split.
+     */
+    if (!defined('ABSPATH')) exit; // Exit if accessed directly
 ?>
         <div class="pt-6 ml-6" id="imageSettingsGeneral">
                 <div class="flex items-start justify-between">

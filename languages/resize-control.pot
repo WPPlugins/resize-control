@@ -1,234 +1,272 @@
+# Copyright (C) 2026 TuningWP
+# This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"POT-Creation-Date: 2024-04-03 15:15+0200\n"
-"PO-Revision-Date: 2024-04-03 15:22+0200\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: nl_NL\n"
+"Project-Id-Version: Resize Control 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/resize-control\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-KeywordsList: __;_e\n"
-"X-Poedit-SearchPath-0: .\n"
+"POT-Creation-Date: 2026-11-28T12:54:13+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: resize-control\n"
 
-#: admin/views/MainTemplate.php:13
-msgid "Control all future uploads"
-msgstr "Beheer al je toekomstige uploads"
+#. Plugin Name of the plugin
+#: resize-control.php
+msgid "Resize Control"
+msgstr ""
 
-#: admin/views/MainTemplate.php:17
-msgid "Mr. Unknown"
-msgstr "Dhr. Onbekend"
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: resize-control.php
+msgid "https://tuningwp.com"
+msgstr ""
 
-#: admin/views/MainTemplate.php:18
-msgid "Free plan"
-msgstr "Gratis plan"
+#. Description of the plugin
+#: resize-control.php
+msgid "Automate all your media resolutions and sizes for you and your wp accounts to save time, site speed and disk space and bandwith."
+msgstr ""
 
-#: admin/views/MainTemplate.php:21
-msgid "Pro plan"
-msgstr "Pro plan"
+#. Author of the plugin
+#: resize-control.php
+msgid "TuningWP"
+msgstr ""
 
-#: admin/views/MainTemplate.php:36 admin/views/MainTemplate.php:216
-msgid "Per post type"
-msgstr "Per berichttype"
+#: admin/functions/EnqueueAdmin.php:53
+msgid "Resize Control now includes all former Pro features. The \"Resize control premium addon\" is no longer used and can be deactivated and removed."
+msgstr ""
 
-#: admin/views/MainTemplate.php:69
-msgid "General"
-msgstr "Algemeen"
+#: admin/views/forms/ImageOptionsForm.php:23
+#: admin/views/MainTemplate.php:262
+msgid "Enable different resizing for this posttype"
+msgstr ""
 
-#: admin/views/MainTemplate.php:70
-msgid "Set your global preferences"
-msgstr "Stel je globale voorkeuren in"
+#: admin/views/forms/ImageOptionsForm.php:34
+#: admin/views/forms/PerPostType.php:14
+msgid "Select your resize settings for all post types"
+msgstr ""
 
-#: admin/views/MainTemplate.php:72 admin/views/MainTemplate.php:386
-#: admin/views/forms/PerPostType.php:10 admin/views/forms/PerPostType.php:153
+#: admin/views/forms/ImageOptionsForm.php:36
+msgid "Used instead of the settings for all media when the switch is on"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:41
+#: admin/views/forms/ImageOptionsForm.php:149
+#: admin/views/forms/PerPostType.php:16
+#: admin/views/forms/PerPostType.php:159
+#: admin/views/MainTemplate.php:103
+#: admin/views/MainTemplate.php:306
 msgid "Save"
-msgstr "Opslaan"
+msgstr ""
 
-#: admin/views/MainTemplate.php:76
+#: admin/views/forms/ImageOptionsForm.php:45
+#: admin/views/forms/PerPostType.php:20
+msgid "Resize"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:48
+#: admin/views/forms/PerPostType.php:23
+msgid "Image dimensions"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:83
+#: admin/views/forms/PerPostType.php:68
+msgid "Resize dimensions"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:92
+#: admin/views/forms/PerPostType.php:82
+msgid "Resize method"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:93
+msgid "Scale: fit within the dimensions. Contain: fit within and fill the rest with the background color. Cover: fill the dimensions and crop the rest."
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:98
+msgid "Scale"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:99
+msgid "Contain"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:100
+msgid "Cover"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:106
+#: admin/views/forms/PerPostType.php:97
+msgid "Background color"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:107
+msgid "Don't apply to non-converted transparent images, such as PNG"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:121
+#: admin/views/forms/PerPostType.php:109
+msgid "Convert/compress"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:125
+msgid "Convert to file format"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:127
+msgid "No conversion"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:128
+msgid "Only PNG to JPG"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:129
+msgid "All to JPG"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:130
+msgid "All to PNG"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:131
+msgid "All to WEBP"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:136
+#: admin/views/forms/PerPostType.php:142
+msgid "Compression level"
+msgstr ""
+
+#: admin/views/forms/ImageOptionsForm.php:137
+#: admin/views/forms/PerPostType.php:143
+msgid "The higher the number, the smaller the file"
+msgstr ""
+
+#: admin/views/forms/PerPostType.php:13
+#: admin/views/MainTemplate.php:311
+msgid "Resize settings for all media"
+msgstr ""
+
+#: admin/views/forms/PerPostType.php:119
+msgid "Convert all to file format"
+msgstr ""
+
+#: admin/views/forms/PerPostType.php:135
+msgid "Convert PNG to JPG"
+msgstr ""
+
+#: admin/views/MainTemplate.php:56
+msgid "Control all future uploads"
+msgstr ""
+
+#: admin/views/MainTemplate.php:61
+#: admin/views/MainTemplate.php:64
+msgid "Mr. Unknown"
+msgstr ""
+
+#: admin/views/MainTemplate.php:62
+msgid "Free plan"
+msgstr ""
+
+#: admin/views/MainTemplate.php:65
+msgid "Pro plan"
+msgstr ""
+
+#: admin/views/MainTemplate.php:77
+#: admin/views/MainTemplate.php:100
+msgid "General"
+msgstr ""
+
+#: admin/views/MainTemplate.php:81
+#: admin/views/MainTemplate.php:232
+msgid "Resize options"
+msgstr ""
+
+#: admin/views/MainTemplate.php:85
+#: admin/views/MainTemplate.php:243
+msgid "All media"
+msgstr ""
+
+#: admin/views/MainTemplate.php:101
+msgid "Set your global preferences"
+msgstr ""
+
+#: admin/views/MainTemplate.php:107
 msgid "Settings"
-msgstr "Instellingen"
+msgstr ""
 
-#: admin/views/MainTemplate.php:80
+#: admin/views/MainTemplate.php:111
 msgid "Ignore roles"
-msgstr "Rollen negeren"
+msgstr ""
 
-#: admin/views/MainTemplate.php:137
-msgid "Enable resize"
-msgstr "Activeer resize"
-
-#: admin/views/MainTemplate.php:154
-msgid "License"
-msgstr "Licentie"
+#: admin/views/MainTemplate.php:112
+msgid "Uploads by users with a selected role are not resized, converted or compressed"
+msgstr ""
 
 #: admin/views/MainTemplate.php:159
+msgid "Enable resize"
+msgstr ""
+
+#: admin/views/MainTemplate.php:170
+msgid "License"
+msgstr ""
+
+#: admin/views/MainTemplate.php:175
 msgid "License key"
-msgstr "Licentie sleutel"
+msgstr ""
 
-#: admin/views/MainTemplate.php:177
+#: admin/views/MainTemplate.php:193
 msgid "Active"
-msgstr "Actief"
+msgstr ""
 
-#: admin/views/MainTemplate.php:178
-msgid "Your code is valid until"
-msgstr "Je code is geldig tot"
+#: admin/views/MainTemplate.php:194
+msgid "Your code is valid until "
+msgstr ""
 
-#: admin/views/MainTemplate.php:195
+#: admin/views/MainTemplate.php:212
+#: admin/views/MainTemplate.php:290
 msgid "Upgrade to pro"
-msgstr "Upgrade naar pro"
+msgstr ""
 
-#: admin/views/MainTemplate.php:196
-msgid "Coming soon"
-msgstr "Coming soon"
-
-#: admin/views/MainTemplate.php:198 admin/views/MainTemplate.php:371
+#: admin/views/MainTemplate.php:214
+#: admin/views/MainTemplate.php:292
 msgid "Convert any image automaticly to JPG or WEBP"
-msgstr "Converteer elke afbeelding automatisch naar JPG of WEBP"
+msgstr ""
 
-#: admin/views/MainTemplate.php:199 admin/views/MainTemplate.php:372
+#: admin/views/MainTemplate.php:215
+#: admin/views/MainTemplate.php:293
 msgid "Cover, contain, fill and scale down resize method"
-msgstr "Cover, contain, fill en scale down resize methode"
+msgstr ""
 
-#: admin/views/MainTemplate.php:200 admin/views/MainTemplate.php:373
+#: admin/views/MainTemplate.php:216
+#: admin/views/MainTemplate.php:294
 msgid "Set default background colors for resizing"
-msgstr "Stel standaard achtergrondkleuren in voor resizing"
-
-#: admin/views/MainTemplate.php:201 admin/views/MainTemplate.php:374
-msgid "Resize contol per post type"
-msgstr "Resize control per berichttype"
-
-#: admin/views/MainTemplate.php:203 admin/views/MainTemplate.php:376
-msgid "Upgrade"
-msgstr "Upgrade"
+msgstr ""
 
 #: admin/views/MainTemplate.php:217
+#: admin/views/MainTemplate.php:295
+msgid "Resize contol per post type"
+msgstr ""
+
+#: admin/views/MainTemplate.php:219
+#: admin/views/MainTemplate.php:297
+msgid "Upgrade"
+msgstr ""
+
+#: admin/views/MainTemplate.php:233
 msgid "Select your resize settings per post type"
-msgstr "Selecteer je resize instellingen per berichttype"
+msgstr ""
 
-#: admin/views/MainTemplate.php:234
-msgid "Default"
-msgstr "Standaard"
-
-#: admin/views/MainTemplate.php:327
-msgid "Enable different resizing for this posttype"
-msgstr "Activeer andere resizing voor dit berichttype"
-
-#: admin/views/MainTemplate.php:335
-msgid "Please, connect your license to change other posttypes."
-msgstr "Verbind je licentie om andere berichttypes te wijzigen."
-
-#: admin/views/MainTemplate.php:358
+#: admin/views/MainTemplate.php:280
 msgid "Posts"
-msgstr "Berichten"
+msgstr ""
 
-#: admin/views/forms/PerPostType.php:7
-msgid "Default resize settings"
-msgstr "Standaard resize instellingen"
-
-#: admin/views/forms/PerPostType.php:8
-msgid "Select your resize settings for all post types"
-msgstr "Selecteer je resize instellingen voor alle berichttypes"
-
-#: admin/views/forms/PerPostType.php:14
-msgid "Resize"
-msgstr "Resize"
-
-#: admin/views/forms/PerPostType.php:17
-msgid "Image dimensions"
-msgstr "Afbeeldingsgrootte"
-
-#: admin/views/forms/PerPostType.php:62
-msgid "Resize dimensions"
-msgstr "Activeer aangepaste grootte"
-
-#: admin/views/forms/PerPostType.php:76
-msgid "Resize method"
-msgstr "Resize methode"
-
-#: admin/views/forms/PerPostType.php:91
-msgid "Background color"
-msgstr "Achtergrondkleur"
-
-#: admin/views/forms/PerPostType.php:103
-msgid "Convert/compress"
-msgstr "Converteren/comprimeren"
-
-#: admin/views/forms/PerPostType.php:113
-msgid "Convert all to file format"
-msgstr "Converteer alles naar bestandstype"
-
-#: admin/views/forms/PerPostType.php:129
-msgid "Convert PNG to JPG"
-msgstr "Converteer PNG naar JPG"
-
-#: admin/views/forms/PerPostType.php:136
-msgid "Compression level"
-msgstr "Compressie niveau"
-
-#, fuzzy
-#~| msgid "License"
-#~ msgid "Licensed plan"
-#~ msgstr "Licentie"
-
-#~ msgid "%i minutes"
-#~ msgstr "%i minuten"
-
-#~ msgid "Add New"
-#~ msgstr "Voeg toe"
-
-#~ msgid "Add New Vacancy"
-#~ msgstr "Voeg nieuwe vacature toe"
-
-#~ msgid "All Vacancies"
-#~ msgstr "Alle vacatures"
-
-#~ msgid "Application redirect URL"
-#~ msgstr "Redirect locatie na sollicitatie"
-
-#~ msgid "Blub Recruitee"
-#~ msgstr "Blub Recruitee"
-
-#~ msgid "Edit Vacancy"
-#~ msgstr "Bewerk vacature"
-
-#~ msgid "File uploads are 10MB max"
-#~ msgstr "Bestand uploads zijn maximaal 10MB"
-
-#~ msgid "Not Found"
-#~ msgstr "Niet gevonden"
-
-#~ msgid "Not found in Trash"
-#~ msgstr "Niet gevonden in de prullenbak"
-
-#~ msgid "Optional <span style=\"font-size: .8em; display: block; font-weight: 400; padding-top: 5px;\">Keep empty to have defaults</span>"
-#~ msgstr "Optioneel <span style=\"font-size: .8em; display: block; font-weight: 400; padding-top: 5px;\">Laat leeg om de standaard waarde te gebruiken</span>"
-
-#~ msgid "Recruitee domain"
-#~ msgstr "Recruitee domein"
-
-#~ msgid "Search Vacancy"
-#~ msgstr "Zoek vacature"
-
-#~ msgid "Submit"
-#~ msgstr "Verzenden"
-
-#~ msgid "This URL is not valid"
-#~ msgstr "Dit is geen geldige URL"
-
-#~ msgid "Update Vacancy"
-#~ msgstr "Vacature bijwerken"
-
-#~ msgid "Vacancies"
-#~ msgstr "Vacatures"
-
-#~ msgid "Vacancy"
-#~ msgstr "Vacature"
-
-#~ msgid "View Vacancy"
-#~ msgstr "Bekijk vacature"
-
-#~ msgid "vacancies"
-#~ msgstr "vacatures"
+#. translators: %s: post type name
+#: admin/views/MainTemplate.php:321
+#, php-format
+msgid "%s resize settings"
+msgstr ""

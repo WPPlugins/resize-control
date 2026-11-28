@@ -55,9 +55,9 @@ class RecoApi
     public function updateSettings(\WP_REST_Request $request)
     {
         $settings = [
-            'ignoredroles' => $request->get_param('ignoredroles'),
+            'ignoredroles' => RecoSettings::sanitizeIgnoredRoles($request->get_param('ignoredroles')),
             'enableresize' => $request->get_param('enableresize'),
-            'imageoptions' => $request->get_param('imageoptions'),
+            'imageoptions' => RecoSettings::sanitizeImageOptions($request->get_param('imageoptions')),
         ];
 
         $save = RecoSettings::saveSettings($settings);

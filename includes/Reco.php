@@ -40,6 +40,7 @@ class Reco
         $enqueueAdmin = new EnqueueAdmin();
         $this->loader->addAction('admin_enqueue_scripts', $enqueueAdmin, 'loadJS');
         $this->loader->addAction('admin_enqueue_scripts', $enqueueAdmin, 'loadCSS');
+        $this->loader->addAction('admin_notices', $enqueueAdmin, 'legacyAddonNotice');
 
         $adminPage = new AdminPage();
         $this->loader->addAction('admin_menu', $adminPage, 'createPage');
@@ -51,6 +52,11 @@ class Reco
         $RecoReplaceScripts = new RecoReplaceScripts();
         $this->loader->addAction('admin_enqueue_scripts', $RecoReplaceScripts, 'modifyDefaultScripts', 998);
         $this->loader->addAction('wp_enqueue_scripts', $RecoReplaceScripts, 'modifyDefaultScripts', 998);
+
+        // Apply the settings to WordPress' own image processing (sub-sizes, block editor, REST, client-side pipeline)
+        $RecoImageFilters = new RecoImageFilters();
+        $this->loader->addFilter('wp_editor_set_quality', $RecoImageFilters, 'filterQuality', 10, 2);
+        $this->loader->addFilter('image_editor_output_format', $RecoImageFilters, 'filterOutputFormat', 10, 1);
     }
 
     public function run()
